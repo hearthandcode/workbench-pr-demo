@@ -1,0 +1,22 @@
+name: Receipt checks
+
+on:
+  push:
+    branches:
+      - "demo/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read the public demo revision
+        run: |
+          git init -q
+          git fetch -q --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Run receipt tests
+        run: python3 -m unittest -v
